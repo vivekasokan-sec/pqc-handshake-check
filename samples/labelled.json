@@ -1,0 +1,312 @@
+{
+  "description": "Labelled handshake observations for the readiness verdict. These are not live captures. Each label is the verdict the checker must produce. Network is not used.",
+  "samples": [
+    {
+      "id": "hybrid-x25519mlkem768",
+      "label": "hybrid",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4588},
+      "capability": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4588}
+    },
+    {
+      "id": "hybrid-secp256r1mlkem768-via-hrr",
+      "label": "hybrid",
+      "preference": {
+        "outcome": "selected",
+        "tls_version": "TLS1.3",
+        "group": 4587,
+        "hello_retry_request": true,
+        "hrr_group": 4587
+      }
+    },
+    {
+      "id": "hybrid-secp384r1mlkem1024",
+      "label": "hybrid",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4589}
+    },
+    {
+      "id": "pq-only-mlkem768",
+      "label": "pq-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 513}
+    },
+    {
+      "id": "pq-only-mlkem1024",
+      "label": "pq-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 514}
+    },
+    {
+      "id": "pq-only-mlkem512",
+      "label": "pq-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 512}
+    },
+    {
+      "id": "pq-only-when-mixed-offer-rejected",
+      "label": "pq-only",
+      "preference": {"outcome": "rejected", "alert": 40},
+      "capability": {"outcome": "selected", "tls_version": "TLS1.3", "group": 513}
+    },
+    {
+      "id": "hybrid-when-mixed-offer-rejected",
+      "label": "hybrid",
+      "preference": {"outcome": "rejected", "alert": 40},
+      "capability": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4588}
+    },
+    {
+      "id": "pq-only-hrr-mlkem512-unanswered",
+      "label": "pq-only",
+      "preference": {"outcome": "rejected", "alert": 40},
+      "capability": {"outcome": "hrr-unanswered", "tls_version": "TLS1.3", "hello_retry_request": true, "hrr_group": 512}
+    },
+    {
+      "id": "not-preferred-x25519",
+      "label": "pq-capable-not-preferred",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4588}
+    },
+    {
+      "id": "not-preferred-p256-pure",
+      "label": "pq-capable-not-preferred",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 23},
+      "capability": {"outcome": "selected", "tls_version": "TLS1.3", "group": 513}
+    },
+    {
+      "id": "not-preferred-via-hrr",
+      "label": "pq-capable-not-preferred",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {
+        "outcome": "selected",
+        "tls_version": "TLS1.3",
+        "group": 4587,
+        "hello_retry_request": true,
+        "hrr_group": 4587
+      }
+    },
+    {
+      "id": "not-preferred-mlkem512-hrr-only",
+      "label": "pq-capable-not-preferred",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "hrr-unanswered", "tls_version": "TLS1.3", "hello_retry_request": true, "hrr_group": 512}
+    },
+    {
+      "id": "not-preferred-tls12-client-still-got-classical",
+      "label": "pq-capable-not-preferred",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.2", "group": 23},
+      "capability": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4588}
+    },
+    {
+      "id": "classical-handshake-failure",
+      "label": "classical-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "classical-illegal-parameter",
+      "label": "classical-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 24},
+      "capability": {"outcome": "rejected", "alert": 47}
+    },
+    {
+      "id": "classical-tcp-close",
+      "label": "classical-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 30},
+      "capability": {"outcome": "closed"}
+    },
+    {
+      "id": "classical-ffdhe2048",
+      "label": "classical-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 256},
+      "capability": {"outcome": "rejected", "alert": 71}
+    },
+    {
+      "id": "classical-protocol-version",
+      "label": "classical-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "rejected", "alert": 70}
+    },
+    {
+      "id": "classical-missing-extension",
+      "label": "classical-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 23},
+      "capability": {"outcome": "rejected", "alert": 109}
+    },
+    {
+      "id": "classical-tls10",
+      "label": "classical-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.0", "group": 23},
+      "capability": {"outcome": "rejected", "alert": 70}
+    },
+    {
+      "id": "tls12-secp256r1",
+      "label": "tls12-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.2", "group": 23},
+      "capability": {"outcome": "rejected", "alert": 70}
+    },
+    {
+      "id": "tls12-group-not-parsed",
+      "label": "tls12-only",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.2"},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "obsolete-x25519kyber",
+      "label": "obsolete-draft",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 25497},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "obsolete-secp256r1kyber",
+      "label": "obsolete-draft",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 25498},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "obsolete-on-capability-not-classical",
+      "label": "obsolete-draft",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "selected", "tls_version": "TLS1.3", "group": 25497}
+    },
+    {
+      "id": "obsolete-preferred-even-if-current-also-works",
+      "label": "obsolete-draft",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 25497},
+      "capability": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4588}
+    },
+    {
+      "id": "obsolete-hrr-unanswered",
+      "label": "obsolete-draft",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "hrr-unanswered", "tls_version": "TLS1.3", "hello_retry_request": true, "hrr_group": 25497}
+    },
+    {
+      "id": "draft-secp256r1mlkem512",
+      "label": "draft-hybrid",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4585},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "draft-mlkem1024x448",
+      "label": "draft-hybrid",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4591},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "draft-on-capability-not-classical",
+      "label": "draft-hybrid",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4586}
+    },
+    {
+      "id": "draft-hrr-unanswered",
+      "label": "draft-hybrid",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "hrr-unanswered", "tls_version": "TLS1.3", "hello_retry_request": true, "hrr_group": 4585}
+    },
+    {
+      "id": "inconclusive-pq-timeout",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "timeout"}
+    },
+    {
+      "id": "inconclusive-internal-error",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "rejected", "alert": 80}
+    },
+    {
+      "id": "inconclusive-unrecognized-name",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "rejected", "alert": 112}
+    },
+    {
+      "id": "inconclusive-decode-error",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "rejected", "alert": 50}
+    },
+    {
+      "id": "inconclusive-decrypt-error",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "rejected", "alert": 51}
+    },
+    {
+      "id": "inconclusive-grease",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 2570},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "inconclusive-unknown-group",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 4660},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "inconclusive-private-use",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 65024},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "inconclusive-both-rejected",
+      "label": "inconclusive",
+      "preference": {"outcome": "rejected", "alert": 40},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "inconclusive-both-timeout",
+      "label": "inconclusive",
+      "preference": {"outcome": "timeout"},
+      "capability": {"outcome": "timeout"}
+    },
+    {
+      "id": "inconclusive-large-hello-dropped",
+      "label": "inconclusive",
+      "preference": {"outcome": "timeout"},
+      "capability": {"outcome": "timeout"},
+      "classical": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29}
+    },
+    {
+      "id": "inconclusive-hrr-follow-up-rejected",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {
+        "outcome": "rejected",
+        "alert": 40,
+        "hello_retry_request": true,
+        "hrr_group": 4588
+      }
+    },
+    {
+      "id": "inconclusive-hrr-for-classical-only",
+      "label": "inconclusive",
+      "preference": {"outcome": "hrr-unanswered", "tls_version": "TLS1.3", "hello_retry_request": true, "hrr_group": 29},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "inconclusive-capability-not-run",
+      "label": "inconclusive",
+      "preference": {"outcome": "selected", "tls_version": "TLS1.3", "group": 29},
+      "capability": {"outcome": "not-run"}
+    },
+    {
+      "id": "inconclusive-unreachable-then-timeout",
+      "label": "inconclusive",
+      "preference": {"outcome": "unreachable"},
+      "capability": {"outcome": "timeout"}
+    },
+    {
+      "id": "inconclusive-unreachable-then-rejected",
+      "label": "inconclusive",
+      "preference": {"outcome": "unreachable"},
+      "capability": {"outcome": "rejected", "alert": 40}
+    },
+    {
+      "id": "unreachable",
+      "label": "unreachable",
+      "preference": {"outcome": "unreachable"},
+      "capability": {"outcome": "unreachable"}
+    }
+  ]
+}

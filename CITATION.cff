@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: pqc-handshake-check
+message: If you use this software, cite it as below.
+type: software
+authors:
+  - family-names: Asokan
+    given-names: Vivek
+version: 0.1.1
+date-released: 2026-12-15
+license: MIT
+repository-code: https://github.com/vivekasokan-sec/pqc-handshake-check
+abstract: >-
+  A command-line check of whether an authorized TLS server selects a
+  current post-quantum or hybrid key-exchange group.

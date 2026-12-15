@@ -1,0 +1,23 @@
+name: Feature request
+description: A change to the probes, the verdicts, or the report.
+title: "feature: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you cannot tell from the current report.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Change you want
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: What should stay out of scope
+      description: For example, cipher sweeps, trust validation, or scanning hosts you do not own.

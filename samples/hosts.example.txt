@@ -1,0 +1,4 @@
+# Targets you are authorized to assess. One host, host:port, [ipv6]:port, or https URL per line.
+# Path and query on an https URL are ignored. Credentials are rejected.
+# Lab names on viveka-lab look like web.viveka.lab. The containers listen on loopback:
+# 127.0.0.1:18448

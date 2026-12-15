@@ -1,0 +1,12 @@
+TARGET           TLS     NEGOTIATED      PQ              CERT                              VERDICT                   RULES
+---------------  ------  --------------  --------------  --------------------------------  ------------------------  ---------
+127.0.0.1:18443  TLS1.3  X25519MLKEM768  X25519MLKEM768  -                                 hybrid                    -
+127.0.0.1:18445  TLS1.3  X25519MLKEM768  X25519MLKEM768  RSA 2048 sha256WithRSAEncryption  hybrid                    -
+127.0.0.1:18446  TLS1.3  x25519          X25519MLKEM768  RSA 2048 sha256WithRSAEncryption  pq-capable-not-preferred  PQ-KE-002
+127.0.0.1:18444  TLS1.3  x25519          no              RSA 2048 sha256WithRSAEncryption  classical-only            PQ-KE-001
+127.0.0.1:18447  TLS1.2  x25519          no              RSA 2048 sha256WithRSAEncryption  tls12-only                PQ-KE-001
+127.0.0.1:18448  TLS1.3  X25519MLKEM768  X25519MLKEM768  RSA 2048 sha256WithRSAEncryption  hybrid                    -
+127.0.0.1:18449  TLS1.3  x25519          no              RSA 2048 sha256WithRSAEncryption  classical-only            PQ-KE-001
+127.0.0.1:18450  TLS1.3  x25519          X25519MLKEM768  RSA 2048 sha256WithRSAEncryption  pq-capable-not-preferred  PQ-KE-002
+127.0.0.1:18451  TLS1.3  X25519MLKEM768  X25519MLKEM768  -                                 hybrid                    -
+127.0.0.1:18452  TLS1.3  x25519          no              RSA 2048 sha256WithRSAEncryption  classical-only            PQ-KE-001

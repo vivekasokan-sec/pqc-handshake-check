@@ -1,0 +1,302 @@
+{
+  "tool": {
+    "name": "pqc-handshake-check",
+    "version": "0.1.1"
+  },
+  "results": [
+    {
+      "target": "127.0.0.1:18445",
+      "host": "127.0.0.1",
+      "port": 18445,
+      "verdict": "hybrid",
+      "tls_version": "TLS1.3",
+      "negotiated_group": {
+        "id": 4588,
+        "name": "X25519MLKEM768",
+        "kind": "hybrid"
+      },
+      "pq_group": {
+        "id": 4588,
+        "name": "X25519MLKEM768",
+        "kind": "hybrid"
+      },
+      "hello_retry_request": false,
+      "rules": [],
+      "notes": [],
+      "certificate": {
+        "subject": "CN=openssl.viveka.lab",
+        "signature_algorithm": "sha256WithRSAEncryption",
+        "signature_oid": "1.2.840.113549.1.1.11",
+        "public_key_type": "RSA",
+        "public_key_bits": 2048,
+        "curve": null
+      },
+      "certificate_error": null,
+      "probes": [
+        {
+          "name": "preference",
+          "outcome": "selected",
+          "tls_version": "TLS1.3",
+          "group": {
+            "id": 4588,
+            "name": "X25519MLKEM768",
+            "kind": "hybrid"
+          },
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": 1120,
+          "cipher_suite": {
+            "id": 4866,
+            "name": "TLS_AES_256_GCM_SHA384"
+          }
+        },
+        {
+          "name": "capability",
+          "outcome": "not-run",
+          "tls_version": null,
+          "group": null,
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": null,
+          "cipher_suite": null
+        },
+        {
+          "name": "classical",
+          "outcome": "not-run",
+          "tls_version": null,
+          "group": null,
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": null,
+          "cipher_suite": null
+        }
+      ]
+    },
+    {
+      "target": "127.0.0.1:18448",
+      "host": "127.0.0.1",
+      "port": 18448,
+      "verdict": "hybrid",
+      "tls_version": "TLS1.3",
+      "negotiated_group": {
+        "id": 4588,
+        "name": "X25519MLKEM768",
+        "kind": "hybrid"
+      },
+      "pq_group": {
+        "id": 4588,
+        "name": "X25519MLKEM768",
+        "kind": "hybrid"
+      },
+      "hello_retry_request": false,
+      "rules": [],
+      "notes": [],
+      "certificate": {
+        "subject": "CN=web.viveka.lab",
+        "signature_algorithm": "sha256WithRSAEncryption",
+        "signature_oid": "1.2.840.113549.1.1.11",
+        "public_key_type": "RSA",
+        "public_key_bits": 2048,
+        "curve": null
+      },
+      "certificate_error": null,
+      "probes": [
+        {
+          "name": "preference",
+          "outcome": "selected",
+          "tls_version": "TLS1.3",
+          "group": {
+            "id": 4588,
+            "name": "X25519MLKEM768",
+            "kind": "hybrid"
+          },
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": 1120,
+          "cipher_suite": {
+            "id": 4865,
+            "name": "TLS_AES_128_GCM_SHA256"
+          }
+        },
+        {
+          "name": "capability",
+          "outcome": "not-run",
+          "tls_version": null,
+          "group": null,
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": null,
+          "cipher_suite": null
+        },
+        {
+          "name": "classical",
+          "outcome": "not-run",
+          "tls_version": null,
+          "group": null,
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": null,
+          "cipher_suite": null
+        }
+      ]
+    },
+    {
+      "target": "127.0.0.1:18452",
+      "host": "127.0.0.1",
+      "port": 18452,
+      "verdict": "classical-only",
+      "tls_version": "TLS1.3",
+      "negotiated_group": {
+        "id": 29,
+        "name": "x25519",
+        "kind": "classical"
+      },
+      "pq_group": null,
+      "hello_retry_request": false,
+      "rules": [
+        {
+          "id": "PQ-KE-001",
+          "level": "warning",
+          "message": "Negotiated x25519 with TLS1.3. The post-quantum-only ClientHello was rejected (handshake_failure)."
+        }
+      ],
+      "notes": [],
+      "certificate": {
+        "subject": "CN=go.viveka.lab",
+        "signature_algorithm": "sha256WithRSAEncryption",
+        "signature_oid": "1.2.840.113549.1.1.11",
+        "public_key_type": "RSA",
+        "public_key_bits": 2048,
+        "curve": null
+      },
+      "certificate_error": null,
+      "probes": [
+        {
+          "name": "preference",
+          "outcome": "selected",
+          "tls_version": "TLS1.3",
+          "group": {
+            "id": 29,
+            "name": "x25519",
+            "kind": "classical"
+          },
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": 32,
+          "cipher_suite": {
+            "id": 4865,
+            "name": "TLS_AES_128_GCM_SHA256"
+          }
+        },
+        {
+          "name": "capability",
+          "outcome": "rejected",
+          "tls_version": null,
+          "group": null,
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": {
+            "id": 40,
+            "name": "handshake_failure"
+          },
+          "share_length": null,
+          "cipher_suite": null
+        },
+        {
+          "name": "classical",
+          "outcome": "not-run",
+          "tls_version": null,
+          "group": null,
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": null,
+          "cipher_suite": null
+        }
+      ]
+    },
+    {
+      "target": "127.0.0.1:18444",
+      "host": "127.0.0.1",
+      "port": 18444,
+      "verdict": "classical-only",
+      "tls_version": "TLS1.3",
+      "negotiated_group": {
+        "id": 29,
+        "name": "x25519",
+        "kind": "classical"
+      },
+      "pq_group": null,
+      "hello_retry_request": false,
+      "rules": [
+        {
+          "id": "PQ-KE-001",
+          "level": "warning",
+          "message": "Negotiated x25519 with TLS1.3. The post-quantum-only ClientHello was rejected (handshake_failure)."
+        }
+      ],
+      "notes": [],
+      "certificate": {
+        "subject": "CN=openssl.viveka.lab",
+        "signature_algorithm": "sha256WithRSAEncryption",
+        "signature_oid": "1.2.840.113549.1.1.11",
+        "public_key_type": "RSA",
+        "public_key_bits": 2048,
+        "curve": null
+      },
+      "certificate_error": null,
+      "probes": [
+        {
+          "name": "preference",
+          "outcome": "selected",
+          "tls_version": "TLS1.3",
+          "group": {
+            "id": 29,
+            "name": "x25519",
+            "kind": "classical"
+          },
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": 32,
+          "cipher_suite": {
+            "id": 4866,
+            "name": "TLS_AES_256_GCM_SHA384"
+          }
+        },
+        {
+          "name": "capability",
+          "outcome": "rejected",
+          "tls_version": null,
+          "group": null,
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": {
+            "id": 40,
+            "name": "handshake_failure"
+          },
+          "share_length": null,
+          "cipher_suite": null
+        },
+        {
+          "name": "classical",
+          "outcome": "not-run",
+          "tls_version": null,
+          "group": null,
+          "hello_retry_request": false,
+          "hrr_group": null,
+          "alert": null,
+          "share_length": null,
+          "cipher_suite": null
+        }
+      ]
+    }
+  ]
+}

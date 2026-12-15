@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pqc-handshake-check",
+          "version": "0.1.1",
+          "informationUri": "https://www.rfc-editor.org/info/rfc10024",
+          "rules": [
+            {
+              "id": "PQ-KE-001",
+              "name": "no-current-pq-key-exchange",
+              "shortDescription": {
+                "text": "No current post-quantum or hybrid key exchange"
+              },
+              "fullDescription": {
+                "text": "The endpoint negotiated TLS without a current post-quantum or hybrid group, or it negotiated TLS 1.2. TLS 1.2 has no key_share and cannot select the RFC 10024 groups. This is a migration finding. It does not mean the classical group is already broken."
+              },
+              "help": {
+                "text": "Offer X25519MLKEM768 (or another RFC 10024 group) and let the server select it for TLS 1.3. Re-check only hosts you are authorized to assess. See RFC 10024 and NIST IR 8547."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "references": [
+                  "https://www.rfc-editor.org/info/rfc10024",
+                  "https://www.rfc-editor.org/info/rfc8446",
+                  "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8",
+                  "https://doi.org/10.6028/NIST.IR.8547",
+                  "https://doi.org/10.6028/NIST.FIPS.203"
+                ]
+              }
+            },
+            {
+              "id": "PQ-KE-002",
+              "name": "pq-capable-not-preferred",
+              "shortDescription": {
+                "text": "Post-quantum group supported but not selected"
+              },
+              "fullDescription": {
+                "text": "A ClientHello offering only current post-quantum and hybrid groups negotiated one, but a ClientHello that also offered a classical key share did not. A browser that offers both still gets the classical group."
+              },
+              "help": {
+                "text": "Put a current hybrid group ahead of the classical groups in the server preference list, and send a key share for it."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "references": [
+                  "https://www.rfc-editor.org/info/rfc10024",
+                  "https://www.rfc-editor.org/info/rfc8446",
+                  "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8",
+                  "https://doi.org/10.6028/NIST.IR.8547",
+                  "https://doi.org/10.6028/NIST.FIPS.203"
+                ]
+              }
+            },
+            {
+              "id": "PQ-KE-003",
+              "name": "obsolete-kyber-draft",
+              "shortDescription": {
+                "text": "Obsolete pre-standard Kyber group selected"
+              },
+              "fullDescription": {
+                "text": "The server selected X25519Kyber768Draft00 (25497) or SecP256r1Kyber768Draft00 (25498). IANA marks both Recommended D. RFC 10024 obsoletes them."
+              },
+              "help": {
+                "text": "Stop offering the draft Kyber groups and use an RFC 10024 ML-KEM hybrid."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "references": [
+                  "https://www.rfc-editor.org/info/rfc10024",
+                  "https://www.rfc-editor.org/info/rfc8446",
+                  "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8",
+                  "https://doi.org/10.6028/NIST.IR.8547",
+                  "https://doi.org/10.6028/NIST.FIPS.203"
+                ]
+              }
+            },
+            {
+              "id": "PQ-KE-004",
+              "name": "draft-hybrid-only",
+              "shortDescription": {
+                "text": "Only a draft hybrid group was selected"
+              },
+              "fullDescription": {
+                "text": "The server selected a registered hybrid that is not one of the three RFC 10024 groups. That is not the current deployment profile."
+              },
+              "help": {
+                "text": "Prefer X25519MLKEM768, SecP256r1MLKEM768, or SecP384r1MLKEM1024."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "references": [
+                  "https://www.rfc-editor.org/info/rfc10024",
+                  "https://www.rfc-editor.org/info/rfc8446",
+                  "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8",
+                  "https://doi.org/10.6028/NIST.IR.8547",
+                  "https://doi.org/10.6028/NIST.FIPS.203"
+                ]
+              }
+            },
+            {
+              "id": "PQ-KE-005",
+              "name": "pure-mlkem-without-hybrid",
+              "shortDescription": {
+                "text": "Pure ML-KEM negotiated without a classical hybrid"
+              },
+              "fullDescription": {
+                "text": "The server selected MLKEM512, MLKEM768, or MLKEM1024. That is post-quantum key agreement without the classical ECDH half of an RFC 10024 hybrid. Reported only when --require-hybrid is set."
+              },
+              "help": {
+                "text": "Select an RFC 10024 hybrid if a classical ECDH hedge is required."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "references": [
+                  "https://www.rfc-editor.org/info/rfc10024",
+                  "https://www.rfc-editor.org/info/rfc8446",
+                  "https://www.iana.org/assignments/tls-parameters/tls-parameters.xhtml#tls-parameters-8",
+                  "https://doi.org/10.6028/NIST.IR.8547",
+                  "https://doi.org/10.6028/NIST.FIPS.203"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "PQ-KE-001",
+          "level": "warning",
+          "message": {
+            "text": "127.0.0.1:18452: Negotiated x25519 with TLS1.3. The post-quantum-only ClientHello was rejected (handshake_failure)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tls://127.0.0.1:18452"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "classical-only",
+            "tlsVersion": "TLS1.3",
+            "negotiatedGroup": "x25519",
+            "pqGroup": null
+          }
+        },
+        {
+          "ruleId": "PQ-KE-001",
+          "level": "warning",
+          "message": {
+            "text": "127.0.0.1:18444: Negotiated x25519 with TLS1.3. The post-quantum-only ClientHello was rejected (handshake_failure)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tls://127.0.0.1:18444"
+                }
+              }
+            }
+          ],
+          "properties": {
+            "verdict": "classical-only",
+            "tlsVersion": "TLS1.3",
+            "negotiatedGroup": "x25519",
+            "pqGroup": null
+          }
+        }
+      ]
+    }
+  ]
+}

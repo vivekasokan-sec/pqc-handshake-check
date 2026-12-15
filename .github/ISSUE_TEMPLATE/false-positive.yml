@@ -1,0 +1,30 @@
+name: False positive
+description: The tool reported a warning for a handshake that does not match that rule.
+title: "false positive: "
+labels: ["false-positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A false positive is a warning on a host whose handshake does not match the rule.
+        `inconclusive` is not a false positive for PQ-KE-001. Say which rule fired.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      placeholder: PQ-KE-001
+    validations:
+      required: true
+  - type: textarea
+    id: probes
+    attributes:
+      label: What each probe did
+      description: Preference result, capability result, and any alert or HelloRetryRequest. Use lab names (viveka.lab) if the host is private.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this is not the finding
+    validations:
+      required: true

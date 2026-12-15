@@ -1,0 +1,113 @@
+name: viveka-lab
+
+services:
+  viveka-tls-hybrid:
+    build:
+      context: ./docker
+      target: openssl
+    image: viveka-lab-openssl:3.5.10
+    container_name: viveka-tls-hybrid
+    hostname: viveka-tls-hybrid
+    environment:
+      MODE: hybrid-only
+    ports:
+      - "127.0.0.1:18443:4433"
+
+  viveka-tls-hybrid-pref:
+    image: viveka-lab-openssl:3.5.10
+    container_name: viveka-tls-hybrid-pref
+    hostname: viveka-tls-hybrid-pref
+    environment:
+      MODE: hybrid-preferred
+    ports:
+      - "127.0.0.1:18445:4433"
+    depends_on:
+      - viveka-tls-hybrid
+
+  viveka-tls-classical-pref:
+    image: viveka-lab-openssl:3.5.10
+    container_name: viveka-tls-classical-pref
+    hostname: viveka-tls-classical-pref
+    environment:
+      MODE: classical-preferred
+    ports:
+      - "127.0.0.1:18446:4433"
+    depends_on:
+      - viveka-tls-hybrid
+
+  viveka-tls-classical:
+    image: viveka-lab-openssl:3.5.10
+    container_name: viveka-tls-classical
+    hostname: viveka-tls-classical
+    environment:
+      MODE: classical-only
+    ports:
+      - "127.0.0.1:18444:4433"
+    depends_on:
+      - viveka-tls-hybrid
+
+  viveka-tls12:
+    image: viveka-lab-openssl:3.5.10
+    container_name: viveka-tls12
+    hostname: viveka-tls12
+    environment:
+      MODE: tls12-only
+    ports:
+      - "127.0.0.1:18447:4433"
+    depends_on:
+      - viveka-tls-hybrid
+
+  viveka-web:
+    build:
+      context: ./docker
+      target: nginx
+    image: viveka-lab-nginx:1.30.9
+    container_name: viveka-web
+    hostname: VIVEKA-WEB
+    environment:
+      MODE: hybrid
+    ports:
+      - "127.0.0.1:18448:4433"
+
+  viveka-web-classical:
+    image: viveka-lab-nginx:1.30.9
+    container_name: viveka-web-classical
+    hostname: viveka-web-classical
+    environment:
+      MODE: classical
+    ports:
+      - "127.0.0.1:18449:4433"
+    depends_on:
+      - viveka-web
+
+  viveka-web-capable:
+    image: viveka-lab-nginx:1.30.9
+    container_name: viveka-web-capable
+    hostname: viveka-web-capable
+    environment:
+      MODE: capable
+    ports:
+      - "127.0.0.1:18450:4433"
+    depends_on:
+      - viveka-web
+
+  viveka-go-hybrid:
+    build: ./docker/go
+    image: viveka-lab-go:1.27.5
+    container_name: viveka-go-hybrid
+    hostname: viveka-go-hybrid
+    environment:
+      MODE: hybrid
+    ports:
+      - "127.0.0.1:18451:4433"
+
+  viveka-go-classical:
+    image: viveka-lab-go:1.27.5
+    container_name: viveka-go-classical
+    hostname: viveka-go-classical
+    environment:
+      MODE: classical
+    ports:
+      - "127.0.0.1:18452:4433"
+    depends_on:
+      - viveka-go-hybrid

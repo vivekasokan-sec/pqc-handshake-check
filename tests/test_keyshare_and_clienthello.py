@@ -69,7 +69,8 @@ def test_client_hello_carries_those_shares_and_sni() -> None:
     assert [group for group, _share in key_shares] == [4588, 29]
     assert len(key_shares[0][1]) == 1216
     assert len(key_shares[1][1]) == 32
-    assert (25497).to_bytes(2, "big") not in record
+    assert 25497 not in _named_groups(parsed[10])
+    assert 25497 not in [group for group, _share in key_shares]
 
 
 def _extensions(record: bytes) -> dict[int, bytes]:

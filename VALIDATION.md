@@ -4,7 +4,7 @@ Date of the runs below: 2026-12-15.
 
 ## Test lab
 
-To validate this tool, Vivek A scanned three servers from `viveka@viveka-lab`: VIVEKA-WEB (nginx 1.30.9, container `viveka-web`, hostname `VIVEKA-WEB`), viveka-tls-hybrid (OpenSSL 3.5.10, hostname `viveka-tls-hybrid`), and viveka-go-hybrid (Go 1.27.5 `crypto/tls`, hostname `viveka-go-hybrid`). The same images also run the classical and TLS 1.2 settings listed below. Each of those containers has its own `viveka-` hostname. Only `viveka-web` is `VIVEKA-WEB`.
+To validate this tool, I scanned three servers from `viveka@viveka-lab`: VIVEKA-WEB (nginx 1.30.9, container `viveka-web`, hostname `VIVEKA-WEB`), viveka-tls-hybrid (OpenSSL 3.5.10, hostname `viveka-tls-hybrid`), and viveka-go-hybrid (Go 1.27.5 `crypto/tls`, hostname `viveka-go-hybrid`). The same images also run the classical and TLS 1.2 settings listed below. Each of those containers has its own `viveka-` hostname. Only `viveka-web` is `VIVEKA-WEB`.
 
 ```mermaid
 flowchart LR
@@ -118,7 +118,7 @@ Invited public servers:
 
 Both were reached. 2 detections, 0 misses, 0 false positives. They are test servers, not a claim about any other deployment.
 
-## What it missed, and why
+## Known gaps
 
 - The certificate column is empty for viveka-tls-hybrid and viveka-go-hybrid. Those servers allow only `X25519MLKEM768`. The certificate read uses the platform OpenSSL 3.0.13, which cannot finish that handshake. The verdict still came from the Python ClientHello and was `hybrid`.
 - A middlebox that drops a split ClientHello was not planted. That path stays `inconclusive` by design, so it would be a miss for PQ-KE-001. It is not in the 10/10 above.

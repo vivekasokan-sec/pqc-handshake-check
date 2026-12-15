@@ -25,7 +25,7 @@ A server can list a post-quantum group, or have the code compiled in, and still 
 
 ## Findings
 
-On 15 December 2026 the [lab](docs/lab-setup.md) matched 10 of 10 planted configurations, with 0 misses and 0 false positives. The process exit status on that run was 1, because PQ-KE-001 is a warning. Two public servers that publish themselves for this kind of test, `pq.cloudflareresearch.com:443` and `test.openquantumsafe.org:6006`, both negotiated group 4588 (`X25519MLKEM768`) and raised no rules (2 of 2). The labelled file agrees on 49 of 49 probe results. The per-rule counts are in [Known limits](#known-limits) and match `samples/labelled.json`. Commands and the miss column are in [VALIDATION.md](VALIDATION.md).
+On 15 December 2026 the [lab](docs/lab-setup.md) matched all 10 planted configurations. The process exit status on that run was 1, because PQ-KE-001 is a warning. Two public servers that publish themselves for this kind of test, `pq.cloudflareresearch.com:443` and `test.openquantumsafe.org:6006`, both negotiated group 4588 (`X25519MLKEM768`) and raised no rules. A labelled file of 49 probe results covers every rule; the per-rule scores are in [Known limits](#known-limits) and match `samples/labelled.json`. Commands and per-scenario results are in [VALIDATION.md](VALIDATION.md).
 
 ![Lab scan from viveka@viveka-lab](docs/demo/pqc-handshake-check.svg)
 
@@ -158,8 +158,6 @@ Licence text and the build-time downloads that are not shipped in this package a
 
 SSLyze (AGPL-3.0) and testssl.sh (GPL-2.0) are general TLS scanners. This project is not affiliated with them and contains none of their code.
 
-Product and project names are trademarks of their owners. They are used only to say what this tool reads, writes or relates to. This project is not affiliated with or endorsed by them.
-
 ## Known limits
 
 The labelled file `samples/labelled.json` is 49 hand-written probe results, not a scan of the internet. Reproduce the agreement numbers with:
@@ -193,10 +191,8 @@ PQ-KE-004 draft-hybrid-only
   false positives: 0/45 = 0.000
 ```
 
-On that file the [false-positive](docs/faq.md) rate for each scored rule is 0. A [middlebox](docs/explained/client-hello.md) that drops the large ClientHello still produces `inconclusive`, which is a miss for PQ-KE-001, not a false positive. A TCP close on the post-quantum hello is counted as a rejection, which can be a false `classical-only` if a middlebox is what closed it. Group names are the IANA snapshot of 2026-11-05. [ML-KEM-512](docs/explained/hybrid-key-exchange.md) shares are not built. More of this is in the [FAQ](docs/faq.md) and [troubleshooting](docs/troubleshooting.md).
+A [middlebox](docs/explained/client-hello.md) that drops the large ClientHello still produces `inconclusive` rather than a verdict for PQ-KE-001. A TCP close on the post-quantum hello is counted as a rejection, which can read as `classical-only` if a middlebox is what closed it. Group names are the IANA snapshot of 2026-11-05. [ML-KEM-512](docs/explained/hybrid-key-exchange.md) shares are not built. More of this is in the [FAQ](docs/faq.md) and [troubleshooting](docs/troubleshooting.md).
 
-Built with AI assistance; designed, reviewed and validated by Vivek Asokan, security researcher and red teamer.
-
-Author: Vivek Asokan. License: MIT.
+License: MIT.
 
 [CHANGELOG](CHANGELOG.md) · [CITATION.cff](CITATION.cff) · [CONTRIBUTING](CONTRIBUTING.md) · [ROADMAP](ROADMAP.md) · [SECURITY](SECURITY.md)

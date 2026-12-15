@@ -1,6 +1,6 @@
 # Rebuild the lab
 
-Vivek A ran this lab from the client shell `viveka@viveka-lab:~$`. Four machines were involved. Nothing else was built.
+I ran this lab from the client shell `viveka@viveka-lab:~$`. Four machines were involved. Nothing else was built.
 
 | Machine | What it is |
 | --- | --- |

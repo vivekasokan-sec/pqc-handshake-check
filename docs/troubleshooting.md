@@ -57,6 +57,10 @@ The Dockerfiles pin `debian:bookworm-slim` by digest `sha256:e67eeead736ff7bbe25
 
 A warning that the legacy builder is in use, because buildx is not installed, is not a failure. The images still build.
 
+## A lab server says "inconclusive" right after it starts
+
+Docker opens the published port as soon as the container starts, but the server inside still has to create its certificate. A scan in that gap gets a closed connection and reports `inconclusive`. Wait a few seconds and scan again. The integration tests do this on their own: they wait until each server answers a TLS ClientHello before the first scan.
+
 ## `docker compose` cannot talk to the daemon
 
 ```text

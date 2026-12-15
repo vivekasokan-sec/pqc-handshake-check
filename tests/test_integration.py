@@ -1,14 +1,14 @@
 import shutil
-import socket
 import subprocess
 import time
 from pathlib import Path
 
 import pytest
 
-from pqc_handshake_check.assess import ScanOptions, assess_target
-from pqc_handshake_check.models import EndpointResult
+from pqc_handshake_check.assess import PREFERENCE, ScanOptions, assess_target
+from pqc_handshake_check.models import EndpointResult, Outcome
 from pqc_handshake_check.pacing import Pacer
+from pqc_handshake_check.probe import run_probe
 from pqc_handshake_check.targets import parse_target
 
 pytestmark = pytest.mark.integration
@@ -49,16 +49,9 @@ def openssl_servers() -> None:
     if missing:
         command.append("--build")
     subprocess.run(command, cwd=ROOT, check=True)
-    deadline = time.monotonic() + 30
+    deadline = time.monotonic() + 90
     for port in PORTS.values():
-        while True:
-            try:
-                with socket.create_connection(("127.0.0.1", port), 1):
-                    break
-            except OSError:
-                if time.monotonic() > deadline:
-                    pytest.fail(f"lab server did not listen on {port}")
-                time.sleep(0.3)
+        _wait_for_tls(port, deadline)
 
 
 def test_hybrid_only_selects_x25519mlkem768(openssl_servers: None) -> None:
@@ -135,6 +128,23 @@ def test_tls12_only(openssl_servers: None) -> None:
     assert result.decision.verdict == "tls12-only"
     assert result.decision.tls_version == "TLS1.2"
     assert [rule.rule_id for rule in result.decision.rules] == ["PQ-KE-001"]
+
+
+def _wait_for_tls(port: int, deadline: float) -> None:
+    """Wait until the server inside the container answers a ClientHello.
+
+    A plain TCP connect is not enough. Docker publishes 127.0.0.1:<port> through
+    docker-proxy as soon as the container starts, so the connect succeeds while
+    the server in the container is still creating its certificate. The proxy then
+    drops the connection and the scan reports "inconclusive". Which lab server was
+    late changed from run to run, so different tests failed each time.
+    """
+    target = parse_target(f"127.0.0.1:{port}")
+    not_ready = {Outcome.UNREACHABLE, Outcome.CLOSED, Outcome.TIMEOUT}
+    while run_probe(target, PREFERENCE, 2, Pacer(0)).outcome in not_ready:
+        if time.monotonic() > deadline:
+            pytest.fail(f"lab server on port {port} did not answer a TLS ClientHello")
+        time.sleep(0.5)
 
 
 def _scan(port: int) -> EndpointResult:

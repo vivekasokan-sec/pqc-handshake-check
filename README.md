@@ -1,4 +1,4 @@
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)](https://github.com/vivekasokan-sec/pqc-handshake-check/actions)
+[![CI](https://github.com/vivekasokan-sec/pqc-handshake-check/actions/workflows/ci.yml/badge.svg)](https://github.com/vivekasokan-sec/pqc-handshake-check/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/vivekasokan-sec/pqc-handshake-check/blob/main/LICENSE)
 
 # pqc-handshake-check

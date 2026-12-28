@@ -55,7 +55,7 @@ Expected: a version of 3.11 or newer, for example `Python 3.12.3`.
 .venv/bin/pip install -e .
 ```
 
-Expected: the last line contains `Successfully installed` and `pqc-handshake-check-0.1.1`.
+Expected: the last line contains `Successfully installed` and `pqc-handshake-check-0.1.2`.
 
 4. Confirm the command.
 
@@ -66,7 +66,7 @@ Expected: the last line contains `Successfully installed` and `pqc-handshake-che
 Expected:
 
 ```text
-pqc-handshake-check 0.1.1
+pqc-handshake-check 0.1.2
 ```
 
 `pip install -e ".[dev]"` adds the test tools. Then `make verify` runs lint, types, tests, and a check that the numbers below still match.

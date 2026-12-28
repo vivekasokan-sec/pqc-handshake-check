@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pqc-handshake-check"
-version = "0.1.1"
+version = "0.1.2"
 description = "Check whether an authorized TLS server negotiates a post-quantum or hybrid key exchange."
 readme = "README.md"
 requires-python = ">=3.11"

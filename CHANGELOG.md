@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.1.2 - 2026-12-28
+
+- Updated the development dependencies `ruff` to 0.17.8 and `mypy` to 2.5.0.
 - Documentation: problem, why it matters, the gap, findings, and credits.
 - THIRD_PARTY notices for the IANA registry snapshot and the cryptography dependency.
 - The 5 March 2024 figure is worded "would have failed".

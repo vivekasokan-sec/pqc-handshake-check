@@ -1,6 +1,6 @@
 # Lab images. Not published.
 # debian:bookworm-slim pinned 2026-12-15 from the registry manifest list.
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS build
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -44,7 +44,7 @@ RUN curl -fsSL -o /tmp/nginx.tar.gz \
     && make install \
     && rm -rf /tmp/nginx /tmp/nginx.tar.gz
 
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS nginx
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS nginx
 
 COPY --from=build /opt/openssl /opt/openssl
 COPY --from=build /opt/nginx /opt/nginx
@@ -61,7 +61,7 @@ USER viveka
 EXPOSE 4433
 ENTRYPOINT ["/usr/local/bin/nginx-entrypoint.sh"]
 
-FROM debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS openssl
+FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS openssl
 
 COPY --from=build /opt/openssl /opt/openssl
 COPY openssl.cnf /opt/openssl/openssl.cnf

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.3 - 2027-01-02
+
+- The release workflow keeps the generated SBOM as a workflow artifact without trying to attach it to a GitHub Release, so it works with the workflow's read-only token.
+
 ## 0.1.2 - 2026-12-28
 
 - Updated the development dependencies `ruff` to 0.17.8 and `mypy` to 2.5.0.
